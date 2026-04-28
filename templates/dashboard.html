@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section aria-labelledby="titulo-dashboard">
+  <h2 id="titulo-dashboard">Dashboard de Monitoramento</h2>
+
+  <div class="grid-cards" role="list" aria-label="Indicadores principais">
+    <article class="card indicador" role="listitem">
+      <h3>Total Geral</h3>
+      <p>{{ '%.2f'|format(total_geral) }} kg</p>
+    </article>
+    <article class="card indicador" role="listitem">
+      <h3>Coleta do Mês</h3>
+      <p>{{ '%.2f'|format(total_mes) }} kg</p>
+    </article>
+    <article class="card indicador" role="listitem">
+      <h3>Material Mais Coletado</h3>
+      <p>{{ material_top }}</p>
+    </article>
+  </div>
+
+  <div class="acoes-dashboard">
+    <a class="btn" href="{{ url_for('registro') }}">Registrar nova coleta</a>
+    <a class="btn btn-secundario" href="{{ url_for('exportar_pdf') }}">Exportar relatório PDF</a>
+  </div>
+
+  <div class="grid-graficos">
+    <article class="card" aria-labelledby="grafico-materiais-titulo">
+      <h3 id="grafico-materiais-titulo">Total por tipo de material</h3>
+      <canvas id="graficoMateriais" aria-label="Gráfico de barras com total por material" role="img"></canvas>
+    </article>
+
+    <article class="card" aria-labelledby="grafico-mensal-titulo">
+      <h3 id="grafico-mensal-titulo">Evolução mensal de coleta</h3>
+      <canvas id="graficoMensal" aria-label="Gráfico de linha com evolução mensal" role="img"></canvas>
+    </article>
+  </div>
+</section>
+
+<script id="chart-data" type="application/json">{{ chart_data|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+{% endblock %}

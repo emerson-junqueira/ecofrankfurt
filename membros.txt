@@ -1,0 +1,33 @@
+Nome
+Ordenar por Nome Ascendente
+/ Sobrenome
+Ordenar por Sobrenome Ascendente
+Papéis
+Grupos
+
+Selecione 'Mateus Augusto de Paula Tostes'
+MAMateus Augusto de Paula Tostes	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'CRISLAINI CRISTINA REIS FERNANDES COUTINHO'
+CCCRISLAINI CRISTINA REIS FERNANDES COUTINHO	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'RAFAEL DA SILVA'
+RDRAFAEL DA SILVA	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'FERNANDO DRUZIANI GONCALVES'
+FDFERNANDO DRUZIANI GONCALVES	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'RODRIGO FRANCO MELO'
+RFRODRIGO FRANCO MELO	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'EMERSON LUIS JUNQUEIRA'
+ELEMERSON LUIS JUNQUEIRA	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'GABRIEL OLIVEIRA MARCONDES DE SOUZA'
+GOGABRIEL OLIVEIRA MARCONDES DE SOUZA	Estudante	PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'Lara Santana Correia Costa'
+LSLara Santana Correia Costa	Nenhum papel	PJI310 - A2026S1N3 - Grupo 10, PJI310 - A2026S1N3 - Grupo 6, PJI310 - A2026S1N3 - Grupo 7, PJI310 - A2026S1N3 - Grupo 8, PJI310 - A2026S1N3 - Grupo 9
+
+Selecione 'JOAO VITOR PEREIRA DE OLIVEIRA'
+JVJOAO VITOR PEREIRA DE OLIVEIRA	Estudante	PJI310 - A2026S1N3 - Grupo 9

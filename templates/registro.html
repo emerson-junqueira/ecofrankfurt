@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card card-form" aria-labelledby="titulo-registro">
+  <h2 id="titulo-registro">Registrar Nova Coleta</h2>
+
+  <form id="form-coleta" method="post" novalidate>
+    <div class="campo">
+      <label for="data">Data da coleta</label>
+      <input id="data" name="data" type="date" required value="{{ form_data.get('data', '') }}" />
+    </div>
+
+    <div class="campo">
+      <label for="tipo_material">Tipo de material</label>
+      <select id="tipo_material" name="tipo_material" required>
+        <option value="">Selecione</option>
+        <option value="papel" {% if form_data.get('tipo_material') == 'papel' %}selected{% endif %}>Papel</option>
+        <option value="plástico" {% if form_data.get('tipo_material') == 'plástico' %}selected{% endif %}>Plástico</option>
+        <option value="vidro" {% if form_data.get('tipo_material') == 'vidro' %}selected{% endif %}>Vidro</option>
+        <option value="metal" {% if form_data.get('tipo_material') == 'metal' %}selected{% endif %}>Metal</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="peso_kg">Peso (kg)</label>
+      <input id="peso_kg" name="peso_kg" type="number" step="0.01" min="0.01" required value="{{ form_data.get('peso_kg', '') }}" />
+    </div>
+
+    <div class="campo">
+      <label for="observacao">Observação (opcional)</label>
+      <textarea id="observacao" name="observacao" rows="4" maxlength="500">{{ form_data.get('observacao', '') }}</textarea>
+    </div>
+
+    <p id="erro-validacao" class="erro-form" role="alert" aria-live="assertive"></p>
+    <button class="btn" type="submit">Salvar coleta</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Validação básica no cliente para melhorar usabilidade e acessibilidade
+  const form = document.getElementById('form-coleta');
+  const erro = document.getElementById('erro-validacao');
+
+  form.addEventListener('submit', (event) => {
+    erro.textContent = '';
+
+    const data = document.getElementById('data').value;
+    const tipo = document.getElementById('tipo_material').value;
+    const peso = parseFloat(document.getElementById('peso_kg').value.replace(',', '.'));
+
+    if (!data) {
+      event.preventDefault();
+      erro.textContent = 'Informe a data da coleta.';
+      return;
+    }
+
+    if (!tipo) {
+      event.preventDefault();
+      erro.textContent = 'Selecione o tipo de material.';
+      return;
+    }
+
+    if (Number.isNaN(peso) || peso <= 0) {
+      event.preventDefault();
+      erro.textContent = 'Informe um peso válido maior que zero.';
+      return;
+    }
+
+    if (peso > 10000) {
+      event.preventDefault();
+      erro.textContent = 'O peso informado excede o limite permitido.';
+    }
+  });
+</script>
+{% endblock %}

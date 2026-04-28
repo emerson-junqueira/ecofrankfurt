@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page_title or 'EcoFrankfurt' }} - EcoFrankfurt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <header class="topo" role="banner">
+      <div class="container nav-wrapper">
+        <h1 class="marca">EcoFrankfurt</h1>
+        {% if session.get('logged_in') %}
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('registro') }}">Nova Coleta</a></li>
+            <li><a href="{{ url_for('listagem') }}">Listagem</a></li>
+            <li><a href="{{ url_for('exportar_pdf') }}">Exportar PDF</a></li>
+            <li><a href="{{ url_for('logout') }}">Sair</a></li>
+          </ul>
+        </nav>
+        {% endif %}
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="container" tabindex="-1">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section aria-live="polite" aria-atomic="true">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <p>Projeto acadêmico UNIVESP • Condomínio Frankfurt • Taubaté/SP</p>
+      </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

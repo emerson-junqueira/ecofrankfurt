@@ -1,0 +1,7 @@
+[
+  "tests/test_app.py::test_cadastro_e_listagem_de_coleta",
+  "tests/test_app.py::test_login_com_sucesso",
+  "tests/test_app.py::test_login_invalido",
+  "tests/test_app.py::test_rota_listagem_exige_login",
+  "tests/test_app.py::test_validacao_dados_peso_invalido"
+]

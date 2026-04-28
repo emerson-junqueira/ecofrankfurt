@@ -1,0 +1,285 @@
+:root {
+  --verde: #2e7d32;
+  --verde-escuro: #1b5e20;
+  --branco: #ffffff;
+  --fundo: #f4f8f4;
+  --texto: #1f2937;
+  --erro: #b91c1c;
+  --sucesso: #166534;
+  --info: #0c4a6e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+.container {
+  width: min(1080px, 92%);
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  padding: 0.75rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+.topo {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 0.75rem 0;
+}
+
+.nav-wrapper {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: var(--branco);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  display: inline-block;
+}
+
+.menu a:focus,
+.menu a:hover {
+  background: var(--verde-escuro);
+  outline: 3px solid transparent;
+}
+
+main {
+  padding: 1.2rem 0 2rem;
+}
+
+.card {
+  background: var(--branco);
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-form {
+  max-width: 620px;
+}
+
+.subtexto {
+  margin-top: 0;
+}
+
+.campo {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus,
+a:focus {
+  outline: 3px solid #facc15;
+  outline-offset: 1px;
+}
+
+.btn {
+  background: var(--verde);
+  color: var(--branco);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover,
+.btn:focus {
+  background: var(--verde-escuro);
+}
+
+.btn-secundario {
+  background: #374151;
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus {
+  background: #111827;
+}
+
+.btn-perigo {
+  background: #991b1b;
+}
+
+.btn-perigo:hover,
+.btn-perigo:focus {
+  background: #7f1d1d;
+}
+
+.alert {
+  border-radius: 0.5rem;
+  padding: 0.7rem;
+  margin-bottom: 0.8rem;
+  border-left: 6px solid;
+  background: var(--branco);
+}
+
+.alert-success {
+  color: var(--sucesso);
+  border-color: var(--sucesso);
+}
+
+.alert-error {
+  color: var(--erro);
+  border-color: var(--erro);
+}
+
+.alert-info {
+  color: var(--info);
+  border-color: var(--info);
+}
+
+.grid-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.indicador p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.acoes-dashboard {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.grid-graficos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--branco);
+  border-radius: 0.7rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  padding: 0.7rem;
+}
+
+th {
+  background: #ecfdf0;
+}
+
+.cabecalho-listagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.erro-form {
+  color: var(--erro);
+  font-weight: 700;
+  min-height: 1.4rem;
+}
+
+.dica {
+  font-size: 0.95rem;
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.rodape {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 0.7rem 0;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .grid-graficos {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card card-form" aria-labelledby="titulo-login">
+  <h2 id="titulo-login">Entrar no EcoFrankfurt</h2>
+  <p class="subtexto">Use as credenciais fornecidas para acessar o sistema.</p>
+
+  <form method="post" novalidate>
+    <div class="campo">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" type="text" required autocomplete="username" />
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" required autocomplete="current-password" />
+    </div>
+
+    <button class="btn" type="submit">Entrar</button>
+    <p class="dica" aria-label="Credenciais de exemplo">Credenciais padrão: admin / frankfurt2026</p>
+  </form>
+</section>
+{% endblock %}

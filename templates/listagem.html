@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section aria-labelledby="titulo-listagem">
+  <div class="cabecalho-listagem">
+    <h2 id="titulo-listagem">Listagem de Coletas</h2>
+    <a class="btn" href="{{ url_for('registro') }}">Nova coleta</a>
+  </div>
+
+  {% if coletas %}
+  <div class="table-wrap" role="region" aria-label="Tabela de coletas" tabindex="0">
+    <table>
+      <caption class="sr-only">Registros de coletas recicláveis</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Data</th>
+          <th scope="col">Material</th>
+          <th scope="col">Peso (kg)</th>
+          <th scope="col">Observação</th>
+          <th scope="col">Registro</th>
+          <th scope="col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for coleta in coletas %}
+        <tr>
+          <td>{{ coleta.id }}</td>
+          <td>{{ coleta.data }}</td>
+          <td>{{ coleta.tipo_material.capitalize() }}</td>
+          <td>{{ '%.2f'|format(coleta.peso_kg) }}</td>
+          <td>{{ coleta.observacao or '-' }}</td>
+          <td>{{ coleta.data_registro }}</td>
+          <td>
+            <form method="post" action="{{ url_for('excluir', coleta_id=coleta.id) }}" onsubmit="return confirm('Confirma exclusão desta coleta?');">
+              <button class="btn btn-perigo" type="submit" aria-label="Excluir coleta {{ coleta.id }}">Excluir</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="card">
+      <p>Nenhuma coleta cadastrada até o momento.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
